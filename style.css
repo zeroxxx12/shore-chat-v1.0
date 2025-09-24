@@ -1,0 +1,153 @@
+:root{
+  --bg: #0b0f12;
+  --panel: #0f1417;
+  --muted: #9aa5ad;
+  --accent: #2bb6ff;
+  --accent-2: #0a84ff;
+  --card: #0f1720;
+  --card-2: #11151a;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #071018 0%, #0b0f12 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.topbar{
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  background: linear-gradient(90deg, rgba(10,25,35,0.8), rgba(5,15,25,0.85));
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+.brand{display:flex;align-items:center;gap:10px}
+.logo-emoji{font-size:26px}
+.brand-title{font-weight:700;font-size:18px;letter-spacing:0.2px}
+
+.controls{display:flex;gap:10px;align-items:center}
+
+.btn{
+  border: none;
+  padding:8px 12px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn.flat{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#021018; box-shadow: 0 6px 20px rgba(11,141,255,0.12)}
+.btn.send{background:var(--accent); color:#021018}
+
+.main{
+  display:flex;
+  flex:1;
+  gap:16px;
+  padding:18px;
+  align-items:stretch;
+  min-height: calc(100vh - 64px - 44px);
+}
+
+/* History panel */
+.history{
+  width:260px;
+  background: linear-gradient(180deg,var(--panel),rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:12px;
+  border: 1px solid rgba(255,255,255,0.02);
+  overflow:auto;
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .2s;
+}
+.history.hidden{ transform: translateX(-20px); opacity:0; width:0; padding:0; border:none; }
+.history h3{ margin:6px 0 10px 0; color:var(--muted); font-size:13px}
+.history-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.history-list li{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:10px;border-radius:10px;cursor:pointer;color:#dbe8f5;
+  font-size:14px;border:1px solid rgba(255,255,255,0.02);
+}
+.history-list li:hover{transform:translateX(4px);transition:all .12s}
+
+/* Chat area */
+.chat-area{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+}
+.chat-box{
+  flex:1;
+  padding:18px;
+  background: linear-gradient(180deg,var(--card),var(--card-2));
+  border-radius:12px;
+  overflow:auto;
+  border:1px solid rgba(255,255,255,0.02);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+}
+
+/* messages */
+.message{max-width:76%;padding:12px 14px;border-radius:12px;margin:8px 0;line-height:1.45;white-space:pre-wrap;word-break:break-word;box-shadow:0 6px 18px rgba(2,6,23,0.5)}
+.user{
+  margin-left:auto;
+  background: linear-gradient(180deg, rgba(43,182,255,0.12), rgba(10,132,255,0.18));
+  border: 1px solid rgba(11,141,255,0.14);
+  color:#e7fbff;
+}
+.ai{
+  margin-right:auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.02);
+  color:#cfe9f9;
+}
+
+/* code block styling */
+pre{
+  background:#020409;
+  color:#dbe9f2;
+  padding:12px;
+  border-radius:8px;
+  overflow:auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+  font-size:13px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* typing indicator */
+.typing{
+  color:var(--muted);
+  font-style:italic;
+  padding:6px 12px;
+}
+.typing .dot{display:inline-block; animation: blink 1s infinite; margin-left:2px}
+.typing .dot:nth-child(2){animation-delay:.2s}
+.typing .dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:0}40%{opacity:1}}
+
+/* composer */
+.composer, .input-container{
+  display:flex;
+  gap:10px;
+  margin-top:6px;
+}
+.composer input, .input-container input, #user-input{
+  flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;font-size:15px
+}
+.composer button, .input-container button{padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+
+/* footer */
+.footer{height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,0.02)}
+/* responsive */
+@media (max-width:900px){
+  .history{display:none}
+  .topbar{padding:10px}
+  .brand-title{display:none}
+}

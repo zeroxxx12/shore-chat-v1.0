@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat Shore</title>
+
+  <!-- favicon as emoji SVG (no external file) -->
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="0.9em" font-size="90">🌊</text></svg>' type="image/svg+xml">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-emoji">🌊</span>
+      <span class="brand-title">Chat Shore</span>
+    </div>
+    <div class="controls">
+      <button id="toggle-history" class="btn flat">Chat History</button>
+      <button id="new-chat" class="btn primary">New Chat</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside id="history-panel" class="history hidden" aria-hidden="true">
+      <h3>History</h3>
+      <ul id="history-list" class="history-list"></ul>
+    </aside>
+
+    <section class="chat-area">
+      <div id="chat-box" class="chat-box" aria-live="polite"></div>
+
+      <div id="typing-indicator" class="typing hidden">🌊 Shore is typing<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>
+
+      <div class="composer">
+        <input id="user-input" type="text" placeholder="اكتب رسالتك..." autocomplete="off" />
+        <button id="send-btn" class="btn send">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 Chat Shore — ICP Certified</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
